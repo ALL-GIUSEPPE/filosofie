@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Original letter & Untimely</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+        :root {
+           
+            --bg-color: #693e20; 
+            --blue-color: #0044FF;
+            --text-color: #FFFFFF;
+            --nav-bg: #EAEAEA;
+            --nav-text: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Instrument Serif', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 60px;
+        }
+
+     
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            background-color: var(--nav-bg);
+            color: var(--nav-text);
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+        }
+
+        .nav-links a.active {
+            box-shadow: inset 0 0 0 2px var(--nav-text);
+        }
+
+
+        .content-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: normal;
+            margin-bottom: 25px;
+        }
+
+        p {
+            font-size: 1.5rem;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+       
+        .external-link {
+            color: #FFFFFF;
+            font-size: 1.4rem;
+            text-decoration: underline;
+            display: inline-block;
+            margin-bottom: 40px;
+            transition: opacity 0.2s;
+        }
+
+        .external-link:hover {
+            opacity: 0.8;
+        }
+
+     
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
+            overflow: hidden;
+            max-width: 100%;
+            background: #000;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-links">
+            <a href="index.html">A letter to Bayo Akomolafe</a>
+            <a href="original.html" class="active">Original letter & Untimely</a>
+            <a href="trump-dump.html">Click here for ‘trump- dump’</a>
+        </div>
+        </header>
+
+    <main class="content-container">
+        <h1>Originele Brief & The Untimely</h1>
+        
+        <p>
+            Klik hieronder om de originele brief te lezen "The Surprising Nobility of Shit", het is een grappige, maar serieuze brief die ik iedereen aanraad. Daarnaast zie je hieronder ook een video van BAYO AKOMOLAFE die intressant kan zijn als je even tijd over hebt. 
+            <p>
+            Voor de duidelijkheid, ik heb bij het schrijven van mijn brief alleen ingebouwede spellings correctie gebruik voor de nederlandse tekst. Voor de engelse tekst heb ik dit laten vertalen door een local AI model op mijn laptop.
+             De engelse versie is dus WEL AI. Ik dacht mischien ooit leuk om dit te kunnen sturen naar Bayo Akomolafe als druppel op de gloeiende plaat van alle internet haters. Ik hoop dat dit duidelijkheid schept. Anyways thanks Ben en Anne!
+        </p>
+
+        <a href="https://www.bayoakomolafe.net/post/the-surprising-nobility-of-shit" target="_blank" class="external-link">
+         Bayo Akomolafe's Page
+        </a>
+
+        <div class="video-container">
+            <iframe 
+                src="https://www.youtube.com/embed/ceNyCA_K7rY" 
+                title="Bayo Akomolafe Video"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+    </main>
+
+</body>
+</html>

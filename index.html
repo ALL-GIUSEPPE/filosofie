@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="nl" class="theme-nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A letter to Bayo Akomolafe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <style>
+      
+        :root {
+            --red-color: #ff0000;  
+            --blue-color: #2600ff;
+            --text-color: #FFFFFF;
+            --nav-bg: #EAEAEA;
+            --nav-text: #000000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Instrument Serif', serif;
+            color: var(--text-color);
+            min-height: 100vh;
+            padding-top: 100px;
+            padding-bottom: 60px;
+            transition: background-color 0.4s ease;
+            overflow-y: scroll;
+        }
+
+       
+        .theme-nl body {
+            background-color: var(--red-color);
+        }
+        .theme-en body {
+            background-color: var(--blue-color);
+        }
+
+        
+        .theme-nl::-webkit-scrollbar {
+            width: 16px;
+        }
+        .theme-nl::-webkit-scrollbar-track {
+            background: var(--red-color);
+        }
+        .theme-nl::-webkit-scrollbar-thumb {
+            background-color: var(--blue-color);
+            border-radius: 10px;
+            border: 3px solid var(--red-color);
+        }
+
+        .theme-en::-webkit-scrollbar {
+            width: 16px;
+        }
+        .theme-en::-webkit-scrollbar-track {
+            background: var(--blue-color);
+        }
+        .theme-en::-webkit-scrollbar-thumb {
+            background-color: var(--red-color);
+            border-radius: 10px;
+            border: 3px solid var(--blue-color);
+        }
+
+       
+        .theme-nl {
+            scrollbar-color: var(--blue-color) var(--red-color);
+        }
+        .theme-en {
+            scrollbar-color: var(--red-color) var(--blue-color);
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-links a {
+            background-color: var(--nav-bg);
+            color: var(--nav-text);
+            text-decoration: none;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: opacity 0.2s ease;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.9;
+        }
+
+        .nav-links a.active {
+            box-shadow: inset 0 0 0 2px var(--nav-text);
+        }
+
+     
+        .toggle-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            display: flex;
+            background: linear-gradient(to right, var(--blue-color), var(--red-color));
+            padding: 4px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            position: relative;
+            width: 90px;
+            justify-content: space-between;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            text-align: center;
+            padding: 6px 0;
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: rgba(255, 255, 255, 0.6);
+            z-index: 2;
+            transition: color 0.3s ease;
+        }
+
+        .toggle-btn.active {
+            color: #FFFFFF;
+        }
+
+      
+        .toggle-slider {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            width: 40px;
+            background-color: rgba(255, 255, 255, 0.25);
+            border-radius: 25px;
+            z-index: 1;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .theme-nl .toggle-slider {
+            transform: translateX(42px);
+        }
+
+        .theme-en .toggle-slider {
+            transform: translateX(0px);
+        }
+
+        /* --- CONTENT CONTAINER --- */
+        .content-container {
+            max-width: 850px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: normal;
+            margin-bottom: 40px;
+            letter-spacing: -1px;
+        }
+
+        .letter-text {
+            font-size: 1.65rem;
+            line-height: 1.45;
+            letter-spacing: 0.2px;
+        }
+
+        .letter-text p {
+            margin-bottom: 30px;
+        }
+
+        /* Verberg/toon tekst op basis van taal */
+        .lang-en, .lang-nl {
+            display: none;
+        }
+
+        .theme-nl .lang-nl {
+            display: block;
+        }
+
+        .theme-en .lang-en {
+            display: block;
+        }
+
+        /* --- BACK TO TOP BUTTON --- */
+        .back-to-top {
+            position: fixed;
+            bottom: 25px;
+            right: 40px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: #FFFFFF;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            padding: 10px 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-family: 'Instrument Serif', serif;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: background-color 0.2s, opacity 0.2s;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .back-to-top:hover {
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-links">
+            <a href="index.html" class="active">A letter to Bayo Akomolafe</a>
+            <a href="original.html">Original letter & Untimely</a>
+            <a href="trump-dump.html">Click here for ‘trump- dump’</a>
+        </div>
+
+        <div class="toggle-container">
+            <div class="theme-toggle" id="themeToggle" onclick="toggleTheme()">
+                <div class="toggle-slider"></div>
+                <div class="toggle-btn" id="btnEN">EN</div>
+                <div class="toggle-btn id="btnNL" style="z-index:2;">NL</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="content-container">
+        
+        <div class="lang-nl">
+            <h1>Hallo Bayo Akomolafe,</h1>
+            <div class="letter-text">
+                <p>Deze brief is bedoeld als een persoonlijke gift van hoop en liefde. Niet alleen liefde voor onze medemens, maar ook liefde voor filosofie & de vooruitgang die ze met zich mee brengt. Bij het lezen van je brief “The Surprising Nobility of Shit” is het moeilijk voor te stellen dat het alweer 8 jaar geleden is dat je deze brief schreef. Dit is iets waar ik pas later achterkwam. Ik weet nog dat een van mijn eerste gedachtes was “er is no-way dat hij (Donald Trump) dit ooit zal/ heeft gelezen” natuurlijk in de context van 2018 veranderd er niet heel veel aan deze opvatting, maar is de politieke spanning rondom de intellectuele begaafdheid van Donald trump wel anders samen te vatten als je kijkt naar 2026. In het licht van het openlijke racisme waar Amerika zich tegenwoordig toe richt, is juist deze brief een keihard protest en lichtpunt met zowel hoog gewaardeerd sarcasme als goed inzicht in de, helaas nog steeds, uitbreidende crisis rondom emigratie & mensenrechten. De blik die wij, ook al kan ik alleen voor mezelf spreken, als het westen hebben op de ’moderne’ wereld is naïef en beschamend.</p>
+                <p>Ik dacht dat er geen moderne filosofen waren in het nu. En ik weet het nu, maar vroeger voor ik naar school ging en filosofie kreeg, niet. Jij bent een van de, gelukkig, zoveelste moderne filosofen. Ik wil je daarom ook bedanken. Net als dat ik mijn docenten Max Receveur en Ben van der Wal wil bedanken. Bedanken voor de openbaring die de filosofie brengt.</p>
+                <p>Ik ben een, in jouw kijk, Norwegian, wat maakt mijn blik dan nog uit. Dit cynisme is juist de verkeerde manier van kijken. Jij vat dit cynische denken samen in: “Many of us still think we need to catch up with the ‘West’, to become like you. Like , you know ,“Norway.” Net als Noorwegen is Nederland een land dat ‘vooruit loopt’, maar dit vooruit lopen is eigenlijk niet zo mooi als het lijkt en meestal non-existent. Ik zou het kunnen hebben over inkomensongelijkheid en andere ongelijkheid’s zaken, maar ik denk dat ik het liever heb over dingen als het immigratiebeleid en de polarisatie die dankzij dit debat plaatsvindt.</p>
+                <p>Nederland is sinds de jaren 60 wederopgebouwd met hulp van immigrantenarbeiders. Deze mensen kwamen naar Nederland met de belofte van geld en een ander leven. Om zo ‘onze’ samenleving te helpen en het mogelijk te maken om goede feesten te kunnen geven met goedkoop bier of grote groepen lieve mannen de kans te geven elkaar de huid vol te schelden omdat ze vinden dat een bal beter gepaast kon worden en onder de noemer van dit balspel samenkomen om bewegingen te starten die anti-anti zijn. (Wij hebben wonderbaarlijk genoeg in Nederland een movement die zichzelf anti-antifa noemt, altijd raar om jezelf een fascist te noemen).</p>
+                <p>Het is zo, dat wij als mensen allemaal hetzelfde leven leiden (hierbij spreek ik over de universele mens) en dus, als we dat zouden willen, in elkaars schoenen zouden kunnen staan. We poepen allemaal op dezelfde manier (behalve mensen als trump natuurlijk, die heeft een stoma) hetzelfde uit, wat uiteindelijk weer eten zal worden dus in de cyclus blijft bestaan van alle mensen. Mensen staan nou eenmaal niet los van de natuur, zoals je weet, en zo zijn we aan elkaar verstrengeld.</p>
+                <p>In een van de lezingen die je gaf “The Untimely” leg je uit hoe het kijken in de toekomst, zoals wij mensen dat doen, bijvoorbeeld onszelf 10.000 jaar in de toekomst voorstellen, altijd bekeken wordt vanuit een menselijk perspectief waarin we onszelf zien als een superieur wezen. Wij kunnen ons niet een toekomst zonder de mensen voorstellen of in ieder geval niet een toekomst die bestaat buiten het menselijke denken en zijn. Dit is gezien je academische achtergrond een natuurlijke sceptische houding die je aanneemt, maar is voor mij een enigszins nieuwe manier van kijken naar de toekomst. “Who wouldn’t want to take the backward position in a race for the edge of the cliff?” In je quote wordt de houding die wij als het Westen hebben over de toekomst duidelijk en zie ik hoe de belofte van meer, meer, meer ons als kapitalistische samenleving blind maakt voor de gevolgen van een einde. Tuurlijk ben ik bewust van het einde van de mensen, maar toch geeft het een interessante houding om in te nemen.</p>
+                <p>Ik heb ontzettend kunnen genieten van je brief aan Dump, ook al las ik hem een tijdje na uitgave. Ik hoop dat je in goede gezondheid een invloedrijk leven mag leiden en Donald trump deze brief daadwerkelijk ooit heeft gelezen. Dat zal hem leren. Alle liefde naar alle ‘Shit people’ want zonder shit, no life.</p>
+                <p>Groetnis,<br>Giuseppe Willemsen.</p>
+            </div>
+        </div>
+
+        <div class="lang-en">
+            <h1>Dear Bayo Akomolafe,</h1>
+            <div class="letter-text">
+                <p>This letter is meant as a personal gift of hope and love. Not just love for our fellow human beings, but also love for philosophy and the progress it brings with it. Reading your letter, “The Surprising Nobility of Shit,” it is hard to imagine that it has already been 8 years since you wrote it. This is something I only found out later. I remember one of my first thoughts being, "there is no way he (Donald Trump) will ever read this / has ever read this." Of course, in the context of 2018, that view doesn't change much, but the political tension surrounding Donald Trump’s intellectual capacity is summarised quite differently when looking at it now in 2026. In light of the overt racism that America gears itself toward these days, this letter in particular stands as a rock-hard protest and a beacon of light, filled with both highly appreciated sarcasm and keen insight into the—unfortunately still expanding crisis surrounding immigration and human rights. The view that we in the West hold of the 'modern' world (though I can only speak for myself) is naive and embarrassing.</p>
+                <p>I used to think there were no modern philosophers in the present day. I know better now, but back then, before I went to school and took philosophy, I didn't. You are, fortunately, one of many modern philosophers. Therefore, I want to thank you. Just as I want to thank my teachers, Max Receveur and Ben van der Wal. Thank them for the revelation that philosophy brings.</p>
+                <p>In your view, I am a “Norwegian" so what does my perspective even matter? But this cynicism is exactly the wrong way to look at it. You summarise this cynical way of thinking as: “Many of us still think we need to catch up with the ‘West’, to become like you. Like, you know, ‘Norway.’” Just like Norway, the Netherlands is a country that is 'ahead of the curve,' but this running ahead isn't actually as beautiful as it seems, and is mostly non-existent. I could talk about income inequality and other matters of inequality, but I think I would rather talk about things like immigration policy and the polarization taking place because of this debate.</p>
+                <p>Since the 1960s, the Netherlands has been rebuilt with the help of immigrant workers. These people came to the Netherlands with the promise of money and a different life. To help 'our' society and make it possible to throw good parties with cheap beer, or to give large groups of dear men the chance to scream obscenities at one another because they feel a ball should have been passed better gathering under the banner of this ball game to start movements that are anti-anti. (Miraculously, we have a movement in the Netherlands that calls itself anti-antifa; it's always strange to explicitly call yourself a fascist).</p>
+                <p>The truth is, as humans, we all live the same life (here I am speaking of the universal human) and so, if we wanted to, we could stand in each other's shoes. We all poop out the exact same thing, in the exact same way (except for people like Trump, of course, who has a colostomy bag), which will ultimately become food again, thus remaining within the cycle of all human beings. Humans are simply not separate from nature, as you know, and that is how we are entangled with one another.</p>
+                <p>In one of the lectures you gave, “The Untimely,” you explain how looking into the future the way we humans do for example, imagining ourselves 10,000 years into the future is always viewed from a human perspective in which we see ourselves as superior beings. We cannot imagine a future without humans, or at least not a future that exists outside of human thought and being. Given your academic background, this is a naturally skeptical stance for you to take, but for me, it is a somewhat new way of looking at the future. “Who wouldn’t want to take the backward position in a race for the edge of the cliff?” Your quote clearly highlights the attitude we in the West have toward the future, and I see how the promise of more, more, more blinds us as a capitalist society to the consequences of an end. Of course, I am aware of the eventual end of humanity, yet it still offers an interesting perspective to adopt.</p>
+                <p>I incredibly enjoyed your letter to Dump, even though I read it quite a while after it was published. I hope you may live an influential life in good health, and that Donald Trump actually did read that letter at some point. That’ll teach him. All my love to all the ‘Shit people’ because without shit, there is no life.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <button class="back-to-top" id="backToTop" onclick="scrollToTop()">Back to Top</button>
+
+    <script>
+        const htmlElement = document.documentElement;
+        const btnEN = document.getElementById('btnEN');
+        const btnNL = document.getElementById('btnNL');
+        const backToTopBtn = document.getElementById('backToTop');
+
+        // Initialiseer actieve staat visueel op de knop
+        function updateToggleButtons() {
+            if(htmlElement.classList.contains('theme-nl')) {
+                btnNL.classList.add('active');
+                btnEN.classList.remove('active');
+            } else {
+                btnEN.classList.add('active');
+                btnNL.classList.remove('active');
+            }
+        }
+
+        function toggleTheme() {
+            if (htmlElement.classList.contains('theme-nl')) {
+                htmlElement.classList.remove('theme-nl');
+                htmlElement.classList.add('theme-en');
+            } else {
+                htmlElement.classList.remove('theme-en');
+                htmlElement.classList.add('theme-nl');
+            }
+            updateToggleButtons();
+        }
+
+        // Toon/verberg de Back to Top-knop bij scrollen
+        window.onscroll = function() {
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Run bij laden
+        updateToggleButtons();
+    </script>
+</body>
+</html>
